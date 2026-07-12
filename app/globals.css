@@ -105,4 +105,17 @@ html::-webkit-scrollbar {
   -webkit-text-stroke: 1.5px white;
 }
 
+/* Mobile responsive outline adjustment to prevent overlapping/blurring */
+@media (max-width: 768px) {
+  .text-outline {
+    -webkit-text-stroke: 0.8px black;
+  }
+  .dark .text-outline {
+    -webkit-text-stroke: 0.8px white;
+  }
+  .text-outline-white {
+    -webkit-text-stroke: 0.8px white;
+  }
+}
+
 

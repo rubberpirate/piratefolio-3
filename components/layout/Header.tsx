@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { X, Sun, Moon } from "lucide-react";
+import { X, Sun, Moon, Menu } from "lucide-react";
 import Image from "next/image";
 
 export function Header() {
@@ -23,8 +23,7 @@ export function Header() {
 
     // Initial theme setup
     const savedTheme = localStorage.getItem("theme") as "light" | "dark" | null;
-    const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const initialTheme = savedTheme || (systemPrefersDark ? "dark" : "light");
+    const initialTheme = savedTheme || "light";
     setTheme(initialTheme);
     if (initialTheme === "dark") {
       document.documentElement.classList.add("dark");
@@ -146,11 +145,7 @@ export function Header() {
             {isOpen ? (
               <X size={20} className="text-black dark:text-white" />
             ) : (
-              <img
-                src="/icons/material-symbols_menu.svg"
-                alt="Menu"
-                className="w-6 h-6 dark:invert"
-              />
+              <Menu size={20} className="text-black dark:text-white" />
             )}
           </button>
         </div>

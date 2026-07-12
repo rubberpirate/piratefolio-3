@@ -221,7 +221,7 @@ export default function Home() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           {/* Hero text */}
           <div className="order-2 md:order-1 flex flex-col justify-center">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
               Hello I'm <span className="block mt-1">Rahul Rajith.</span>
               <span className="block mt-1">
                 Security <span className="text-outline font-extrabold">Engineer</span>
