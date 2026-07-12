@@ -583,7 +583,7 @@ export default function Home() {
             </div>
 
             {/* Desktop Psyduck Illustration sticker standing on the footer black bar (hidden on mobile) */}
-            <div className="hidden md:block absolute right-4 bottom-[-100px] w-85 h-85 pointer-events-none z-20">
+            <div className="hidden md:block absolute right-4 bottom-[-140px] w-85 h-85 pointer-events-none z-20">
               <Image
                 src="/images/psyduck.png"
                 alt="Psyduck sticker"
