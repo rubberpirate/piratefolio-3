@@ -485,7 +485,7 @@ export default function Home() {
 
       {/* CONTACT SECTION */}
       <section id="contact" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 bg-white dark:bg-black transition-colors duration-300">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16">
           {/* Contact form on the left */}
           <div className="order-2 md:order-1">
             <form onSubmit={handleSubmit} className="space-y-6">
@@ -552,12 +552,23 @@ export default function Home() {
           </div>
 
           {/* Let's talk text on the right */}
-          <div className="order-1 md:order-2 flex flex-col justify-center relative pr-4 pb-12 md:pb-0 min-h-[250px]">
-            <h2 className="text-4xl md:text-5xl font-extrabold mb-6 leading-tight">
-              Let's talk for <span className="text-outline">Something special</span>
-            </h2>
+          <div className="order-1 md:order-2 flex flex-col justify-center relative pr-4 md:pb-0 md:min-h-[250px] min-h-0">
+            <div className="relative pr-24 md:pr-0">
+              <h2 className="text-4xl md:text-5xl font-extrabold mb-6 leading-tight max-w-[70%] md:max-w-none">
+                Let's talk for <span className="text-outline">Something special</span>
+              </h2>
+              {/* Mobile Psyduck Illustration next to the header on mobile viewports */}
+              <div className="absolute right-0 top-1/2 -translate-y-1/2 w-24 h-24 md:hidden pointer-events-none z-10">
+                <Image
+                  src="/images/psyduck.png"
+                  alt="Psyduck sticker"
+                  fill
+                  className="object-contain"
+                />
+              </div>
+            </div>
             <p className="text-zinc-650 dark:text-zinc-400 text-base sm:text-lg mb-8 leading-relaxed">
-              Got a system to secure, a hardware idea to brainstorm, or just want to geek out over One Piece? Drop a message, my inbox is always open!
+              Got a system to secure, an idea to brainstorm, or just want to have a talk? Drop a message, my inbox is always open!
             </p>
             <div className="space-y-2 mb-6 md:mb-0">
               <a
@@ -571,8 +582,8 @@ export default function Home() {
               </p>
             </div>
 
-            {/* Psyduck Illustration sticker standing on the footer black bar */}
-            <div className="absolute right-4 bottom-[-16px] md:bottom-[-160px] w-28 h-28 md:w-90 md:h-90 pointer-events-none z-20">
+            {/* Desktop Psyduck Illustration sticker standing on the footer black bar (hidden on mobile) */}
+            <div className="hidden md:block absolute right-4 bottom-[-100px] w-70 h-70 pointer-events-none z-20">
               <Image
                 src="/images/psyduck.png"
                 alt="Psyduck sticker"
