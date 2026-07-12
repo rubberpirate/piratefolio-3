@@ -558,7 +558,7 @@ export default function Home() {
                 Let's talk for <span className="text-outline">Something special</span>
               </h2>
               {/* Mobile Psyduck Illustration next to the header on mobile viewports */}
-              <div className="absolute right-0 top-1/2 -translate-y-1/2 w-24 h-24 md:hidden pointer-events-none z-10">
+              <div className="absolute right-0 top-1/2 -translate-y-1/2 w-50 h-50 md:hidden pointer-events-none z-10">
                 <Image
                   src="/images/psyduck.png"
                   alt="Psyduck sticker"
@@ -583,7 +583,7 @@ export default function Home() {
             </div>
 
             {/* Desktop Psyduck Illustration sticker standing on the footer black bar (hidden on mobile) */}
-            <div className="hidden md:block absolute right-4 bottom-[-100px] w-70 h-70 pointer-events-none z-20">
+            <div className="hidden md:block absolute right-4 bottom-[-100px] w-85 h-85 pointer-events-none z-20">
               <Image
                 src="/images/psyduck.png"
                 alt="Psyduck sticker"
