@@ -2,7 +2,42 @@
 
 import Image from "next/image";
 import { useState, useEffect } from "react";
-import NumberFlow from "@number-flow/react";
+
+// Butter-smooth count-up animation component using requestAnimationFrame
+function CountUp({ value, duration = 1500 }: { value: number; duration?: number }) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    let start = 0;
+    const end = value;
+    if (start === end) {
+      setCount(end);
+      return;
+    }
+
+    const startTime = performance.now();
+
+    const updateCount = (now: number) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+
+      // Cubic ease-out
+      const easeOutCubic = 1 - Math.pow(1 - progress, 3);
+
+      setCount(Math.floor(easeOutCubic * (end - start) + start));
+
+      if (progress < 1) {
+        requestAnimationFrame(updateCount);
+      } else {
+        setCount(end); // Ensure exact final value
+      }
+    };
+
+    requestAnimationFrame(updateCount);
+  }, [value, duration]);
+
+  return <span>{count.toLocaleString()}</span>;
+}
 
 export default function Home() {
   const [githubStats, setGithubStats] = useState({
@@ -43,6 +78,34 @@ export default function Home() {
       }
     }
     fetchStats();
+  }, []);
+
+  useEffect(() => {
+    async function preloadGallery() {
+      try {
+        // Wait 1.5s to not block page loading
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+        const response = await fetch("/api/gallery");
+        if (!response.ok) return;
+        const data = await response.json();
+        const images = data.images || [];
+        
+        // Preload first 8 optimized images above-the-fold
+        images.slice(0, 8).forEach((img: any) => {
+          if (img.secure_url && img.secure_url.includes("/upload/")) {
+            const optimizedUrl = img.secure_url.replace("/upload/", "/upload/f_auto,q_auto,w_800/");
+            const link = document.createElement("link");
+            link.rel = "preload";
+            link.as = "image";
+            link.href = optimizedUrl;
+            document.head.appendChild(link);
+          }
+        });
+      } catch (error) {
+        console.error("Failed to preload gallery images:", error);
+      }
+    }
+    preloadGallery();
   }, []);
 
   const parseNum = (val: string) => {
@@ -99,7 +162,7 @@ export default function Home() {
       location: "India · On-site",
       period: "Mar 2026 - Present",
       description: "We help founders and teams validate, design, and ship production ready MVPs fast. Web, mobile, and Web3 builds with security first architecture and execution.",
-      iconSrc: "/icons/google.svg",
+      iconSrc: "/icons/mvpfast.jpg",
     },
     {
       role: "Interim Board / Associate",
@@ -107,7 +170,7 @@ export default function Home() {
       location: "Amaravati, Andhra Pradesh, India",
       period: "Oct 2024 - Present",
       description: "The OG hackerhouse of srmap 🐧. Designing hardware pentesting implants, wireless devices, conducting community labs, and testing subjects for the next era of NTL-AP.",
-      iconSrc: "/icons/security-lock.svg",
+      iconSrc: "/icons/ntl.jpg",
     },
     {
       role: "SDE Security Intern",
@@ -115,7 +178,7 @@ export default function Home() {
       location: "Bengaluru, Karnataka, India · On-site",
       period: "Dec 2025 - Mar 2026",
       description: "Worked on developing an Autonomous Pentesting Agent Framework 🐧, performing VAPT audits, and researching exploits.",
-      iconSrc: "/icons/Social icon-3.svg",
+      iconSrc: "/icons/astra.jpg",
     },
   ];
 
@@ -136,15 +199,15 @@ export default function Home() {
     },
     {
       num: "03",
-      title: "IdenZero",
-      description: "An identity obfuscation and secure comms tool. Implements end-to-end encryption and custom network routing to keep your digital trails completely anonymous.",
-      image: "/images/iden-zero.png",
-      github: "https://github.com/rubberpirate/IdenZero",
+      title: "Igriz",
+      description: "An AI-powered browser-based dApp builder that turns natural language prompts into fully deployable decentralized applications (dApps) on the Polkadot Hub EVM, featuring automated smart contract generation, audits, and deployments.",
+      image: "/images/igriz.png",
+      github: "https://github.com/lviffy/igriz",
     },
   ];
 
   const socials = [
-    { iconSrc: "/icons/Social icon.svg", alt: "Facebook", url: "https://github.com/rubberpirate" },
+    { iconSrc: "/icons/github.svg", alt: "GitHub", url: "https://github.com/rubberpirate" },
     { iconSrc: "/icons/linkedin.svg", alt: "LinkedIn", url: "https://linkedin.com/in/rahul-rajith" },
     { iconSrc: "/icons/Social icon-1.svg", alt: "Twitter", url: "https://twitter.com/rubberpirate0" },
     { iconSrc: "/icons/Social icon-3.svg", alt: "Discord", url: "https://discord.gg/Q5Zeg5Wx7d" },
@@ -161,49 +224,64 @@ export default function Home() {
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
               Hello I'm <span className="block mt-1">Rahul Rajith.</span>
               <span className="block mt-1">
-                Cybersecurity <span className="text-outline font-extrabold">Specialist</span>
+                Security <span className="text-outline font-extrabold">Engineer</span>
               </span>
               <span className="block mt-1">Based In India.</span>
             </h1>
             
             <p className="text-zinc-650 dark:text-zinc-400 text-base sm:text-lg max-w-[480px] mb-8 leading-relaxed">
-              I'm a self-taught cybersecurity geek and B.Tech CSE student at SRM AP. 
-              I spend my time breaking systems ethically, scripting hacking tools, and sailing the digital seas as the Rubber Pirate. Always hunting for bugs & new adventures!
+              I'm a self-taught security researcher and B.Tech CSE student at SRM AP. 
+              I focus on finding vulnerabilities, building custom security tools, and exploring system internals as the Rubber Pirate. Always hunting for bugs and new challenges!
             </p>
             
-            {/* Social Icons */}
-            <div className="flex flex-wrap items-center gap-4 mt-2">
-              {socials.map((social, idx) => (
-                <a
-                  key={idx}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-12 h-12 bg-black text-white dark:bg-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 flex items-center justify-center border border-black dark:border-white transition-all hover:scale-105 rounded-sm"
-                >
-                  <img
-                    src={social.iconSrc}
-                    alt={social.alt}
-                    className="w-5 h-5 invert dark:invert-0 transition-all duration-300"
-                  />
-                </a>
-              ))}
-            </div>
-
-            </div>
-
-            {/* GitHub Stats Dashboard */}
-            <div className="mt-8 font-mono text-sm space-y-1">
-              <div className="text-[#f85149] font-bold">
-                lines of code - <NumberFlow value={locNum} format={{ useGrouping: true }} />
+            {/* Social Icons & Git Stats Row */}
+            <div className="flex flex-wrap items-center gap-6 sm:gap-8 mt-6">
+              {/* Social Icons */}
+              <div className="flex items-center gap-4">
+                {socials.map((social, idx) => (
+                  <a
+                    key={idx}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-12 h-12 bg-black text-white dark:bg-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 flex items-center justify-center border border-black dark:border-white transition-all hover:scale-105 rounded-sm"
+                  >
+                    <img
+                      src={social.iconSrc}
+                      alt={social.alt}
+                      className="w-5 h-5 invert dark:invert-0 transition-all duration-300"
+                    />
+                  </a>
+                ))}
               </div>
-              <div className="flex gap-4 font-bold">
-                <span className="text-[#3fb950]">
-                  <NumberFlow value={locAddNum} format={{ useGrouping: true }} />++
-                </span>
-                <span className="text-[#f85149]">
-                  <NumberFlow value={locDelNum} format={{ useGrouping: true }} />--
-                </span>
+
+              {/* Vertical Divider */}
+              <div className="hidden sm:block h-12 w-[1.5px] bg-zinc-300 dark:bg-zinc-800"></div>
+
+              {/* Lines of Code Stats Widget */}
+              <div className="flex items-center gap-3 font-sans text-sm sm:text-base">
+                <div className="w-10 h-10 border border-black dark:border-white flex items-center justify-center rounded-sm bg-zinc-50 dark:bg-zinc-950">
+                  <svg viewBox="0 0 24 24" className="w-5 h-5 text-black dark:text-white fill-none stroke-current stroke-[2.5]" xmlns="http://www.w3.org/2000/svg">
+                    <polyline points="16 18 22 12 16 6" />
+                    <polyline points="8 6 2 12 8 18" />
+                  </svg>
+                </div>
+                <div className="flex flex-col justify-center">
+                  <div className="text-zinc-500 dark:text-zinc-400 text-xs font-semibold uppercase tracking-wider">
+                    Lines of Code
+                  </div>
+                  <div className="flex items-center gap-2 mt-0.5">
+                    <span className="font-extrabold text-black dark:text-white">
+                      <CountUp value={locNum} />
+                    </span>
+                    <span className="text-xs font-bold text-[#3fb950]">
+                      +<CountUp value={locAddNum} />
+                    </span>
+                    <span className="text-xs font-bold text-[#f85149]">
+                      -<CountUp value={locDelNum} />
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -260,11 +338,11 @@ export default function Home() {
                 className="border border-zinc-800 bg-zinc-950 p-6 sm:p-8 rounded-md flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-white transition-all duration-300"
               >
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-white shrink-0 mt-1">
+                  <div className="w-12 h-12 rounded-full overflow-hidden border border-zinc-800 flex items-center justify-center shrink-0 mt-1 bg-white">
                     <img
                       src={exp.iconSrc}
                       alt={exp.role}
-                      className="w-6 h-6 invert"
+                      className="w-full h-full object-cover"
                     />
                   </div>
                   <div>
@@ -312,20 +390,18 @@ export default function Home() {
             </h2>
             <div className="text-zinc-650 dark:text-zinc-400 text-base sm:text-lg space-y-6 leading-relaxed">
               <p>
-                Yo! I'm Rahul Rajith, widely known on the net as the Rubber Pirate. I'm a B.Tech CSE student 
-                at SRM University AP and a passionate ethical hacker. My security journey started with simple 
+                Yo! I'm Rahul Rajith, widely known on the internet as the Rubber Pirate. I'm a B.Tech CSE student 
+                at SRM University AP. My security journey started with simple 
                 questions: how does this software work? Can we bypass its security? How do we secure it? 
                 Since then, I've dived headfirst into penetration testing, hardware hacking, and reverse engineering.
               </p>
               <p>
-                At Satoshi Lab (Next Tech Lab), I design hardware pentesting devices and customize linux systems. 
-                I also founded FOSS SRMAP, where we gather a crew of coding pirates to build cool open-source 
-                tech and share hacking labs with the student community.
+                At Satoshi Lab (Next Tech Lab), I research on hardware pentesting devices and operating systems. 
+                I also founded FOSS SRMAP on campus, where we conduct multiple gatherings with the students to build cool open-source 
+                tech and share knowledge with everyone.
               </p>
               <p>
-                When I'm not in front of a terminal, I'm watching anime (One Piece is my bible, and I'm 
-                definitely going to be the King of Hackers!), reading manga, gaming, or lifting heavy plates 
-                at the gym.
+                When I'm not in front of a terminal, I'm watching anime, gaming, or hitting the gym.
               </p>
             </div>
           </div>
@@ -341,13 +417,13 @@ export default function Home() {
             </h2>
             {/* Stats Block in top-right */}
             <div className="absolute top-0 right-0 hidden md:block text-zinc-400 font-mono text-sm text-right space-y-1">
-              <div>Repos - <span className="text-white font-bold"><NumberFlow value={reposNum} /></span></div>
-              <div>Commits - <span className="text-white font-bold"><NumberFlow value={commitsNum} /></span></div>
+              <div>Repos - <span className="text-white font-bold"><CountUp value={reposNum} /></span></div>
+              <div>Commits - <span className="text-white font-bold"><CountUp value={commitsNum} /></span></div>
             </div>
             {/* Stats Block for mobile */}
             <div className="text-center md:hidden text-zinc-400 font-mono text-xs mt-4 space-y-1">
-              <div>Repos - <span className="text-white font-bold"><NumberFlow value={reposNum} /></span></div>
-              <div>Commits - <span className="text-white font-bold"><NumberFlow value={commitsNum} /></span></div>
+              <div>Repos - <span className="text-white font-bold"><CountUp value={reposNum} /></span></div>
+              <div>Commits - <span className="text-white font-bold"><CountUp value={commitsNum} /></span></div>
             </div>
           </div>
 
@@ -395,7 +471,7 @@ export default function Home() {
                         <img
                           src="/icons/up right.svg"
                           alt="External Link"
-                          className="w-4 h-4 invert group-hover:translate-x-[2px] group-hover:translate-y-[-2px] transition-transform"
+                          className="w-4 h-4 invert group-hover:translate-x-[2px] group-hover:translate-y-[2px] transition-transform"
                         />
                       </a>
                     </div>
