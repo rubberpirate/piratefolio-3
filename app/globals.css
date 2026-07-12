@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Brutalist color scheme */
+  --background: #FAFAF9;
+  --background-dark: #0A0A0A;
+  --foreground: #0A0A0A;
+  --foreground-dark: #FAFAF9;
+  --accent: #18181B;
+  --accent-muted: #52525B;
+  --border: #E5E5E5;
+}
+
+.dark {
+  --background: var(--background-dark);
+  --foreground: var(--foreground-dark);
+}
+
+
+@theme inline {
+  /* Animation for infinite scroll */
+  --animate-scroll: scroll var(--animation-duration, 40s) var(--animation-direction, forwards) linear infinite;
+ 
+  @keyframes scroll {
+    to {
+      transform: translate(calc(-50% - 0.5rem));
+    }
+  }
+
+  /* Animation for card movement */
+  --animate-move: move 5s linear infinite;
+ 
+  @keyframes move {
+    0% {
+      transform: translateX(-200px);
+    }
+    100% {
+      transform: translateX(200px);
+    }
+  }
+
+  /* Custom colors */
+  --color-background: var(--background);
+  --color-background-dark: var(--background-dark);
+  --color-foreground: var(--foreground);
+  --color-foreground-dark: var(--foreground-dark);
+  --color-accent: var(--accent);
+  --color-accent-muted: var(--accent-muted);
+  --color-border: var(--border);
+  
+  /* Font configuration */
+  --font-sans: var(--font-inter);
+  
+  /* Custom spacing scale */
+  --spacing-xs: 0.5rem;   /* 8px */
+  --spacing-sm: 1rem;     /* 16px */
+  --spacing-md: 2rem;     /* 32px */
+  --spacing-lg: 4rem;     /* 64px */
+  --spacing-xl: 6rem;     /* 96px */
+  --spacing-2xl: 8rem;    /* 128px */
+  
+  /* Custom max widths */
+  --max-width-content: 65ch;
+  --max-width-container: 1200px;
+  --max-width-narrow: 800px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: var(--background-dark);
+    --foreground: var(--foreground-dark);
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+/* Hide scrollbar but keep functionality */
+html {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+  scroll-behavior: smooth;
+}
+
+html::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px black;
+}
+
+.dark .text-outline {
+  -webkit-text-stroke: 1.5px white;
+}
+
+.text-outline-white {
+  color: transparent;
+  -webkit-text-stroke: 1.5px white;
+}
+
+
