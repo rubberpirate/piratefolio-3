@@ -552,14 +552,14 @@ export default function Home() {
           </div>
 
           {/* Let's talk text on the right */}
-          <div className="order-1 md:order-2 flex flex-col justify-center">
+          <div className="order-1 md:order-2 flex flex-col justify-center relative pr-4 pb-12 md:pb-0 min-h-[250px]">
             <h2 className="text-4xl md:text-5xl font-extrabold mb-6 leading-tight">
               Let's talk for <span className="text-outline">Something special</span>
             </h2>
             <p className="text-zinc-650 dark:text-zinc-400 text-base sm:text-lg mb-8 leading-relaxed">
               Got a system to secure, a hardware idea to brainstorm, or just want to geek out over One Piece? Drop a message, my inbox is always open!
             </p>
-            <div className="space-y-2">
+            <div className="space-y-2 mb-6 md:mb-0">
               <a
                 href="mailto:rahulridhu21@gmail.com"
                 className="block text-xl font-bold hover:underline"
@@ -569,6 +569,16 @@ export default function Home() {
               <p className="text-zinc-650 dark:text-zinc-400 text-base font-medium">
                 Discord: <span className="font-semibold text-black dark:text-white">rubberpirate</span>
               </p>
+            </div>
+
+            {/* Psyduck Illustration sticker standing on the footer black bar */}
+            <div className="absolute right-4 bottom-[-16px] md:bottom-[-160px] w-28 h-28 md:w-90 md:h-90 pointer-events-none z-20">
+              <Image
+                src="/images/psyduck.png"
+                alt="Psyduck sticker"
+                fill
+                className="object-contain"
+              />
             </div>
           </div>
         </div>

@@ -105,16 +105,19 @@ html::-webkit-scrollbar {
   -webkit-text-stroke: 1.5px white;
 }
 
-/* Mobile responsive outline adjustment to prevent overlapping/blurring */
+/* Mobile responsive outline adjustment to prevent overlapping/blurring - render as solid text on mobile */
 @media (max-width: 768px) {
   .text-outline {
-    -webkit-text-stroke: 0.8px black;
+    color: inherit !important;
+    -webkit-text-stroke: unset !important;
   }
   .dark .text-outline {
-    -webkit-text-stroke: 0.8px white;
+    color: inherit !important;
+    -webkit-text-stroke: unset !important;
   }
   .text-outline-white {
-    -webkit-text-stroke: 0.8px white;
+    color: inherit !important;
+    -webkit-text-stroke: unset !important;
   }
 }
 
