@@ -157,20 +157,12 @@ export default function Home() {
 
   const experiences = [
     {
-      role: "Co-Founder / CPO",
+      role: "Security Freelancer",
       company: "MVPFAST",
       location: "India · On-site",
       period: "Mar 2026 - Present",
       description: "We help founders and teams validate, design, and ship production ready MVPs fast. Web, mobile, and Web3 builds with security first architecture and execution.",
       iconSrc: "/icons/mvpfast.jpg",
-    },
-    {
-      role: "Interim Board / Associate",
-      company: "Satoshi Lab (Next Tech Lab)",
-      location: "Amaravati, Andhra Pradesh, India",
-      period: "Oct 2024 - Present",
-      description: "The OG hackerhouse of srmap 🐧. Designing hardware pentesting implants, wireless devices, conducting community labs, and testing subjects for the next era of NTL-AP.",
-      iconSrc: "/icons/ntl.jpg",
     },
     {
       role: "SDE Security Intern",
@@ -179,6 +171,22 @@ export default function Home() {
       period: "Dec 2025 - Mar 2026",
       description: "Worked on developing an Autonomous Pentesting Agent Framework 🐧, performing VAPT audits, and researching exploits.",
       iconSrc: "/icons/astra.jpg",
+    },
+    {
+      role: "Board Member / Syndicate",
+      company: "Satoshi Lab (Next Tech Lab)",
+      location: "Amaravati, Andhra Pradesh, India",
+      period: "Oct 2024 - Present",
+      description: "The OG hackerhouse of srmap 🐧. Designing hardware pentesting implants, wireless devices, conducting community labs, and testing subjects for the next era of NTL-AP.",
+      iconSrc: "/icons/ntl.jpg",
+    },
+    {
+      role: "Founding Lead",
+      company: "FOSS SRMAP",
+      location: "SRM University, Andhra Pradesh",
+      period: "Aug 2025 - Sep 2026",
+      description: "Founded and led the FOSS SRMAP community, bringing students together to build open-source projects and conduct community gatherings.",
+      iconSrc: "/icons/foss-srmap.png",
     },
   ];
 
